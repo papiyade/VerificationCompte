@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vérification d'Identité</title>
+  <script src="https://cdn.jsdelivr.net/npm/youverify-web-sdk/dist/index.js"></script>
+  <script src="https://package-youverify.vercel.app/youverify-module.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0aa6a9 0%, #1275a3 100%);
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      color: white;
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+
+    p {
+      color: rgba(255,255,255,0.9);
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+    }
+
+    .cards {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      width: 280px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    }
+
+    .icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .card:nth-child(1) .icon { animation-delay: 0s; }
+    .card:nth-child(2) .icon { animation-delay: 0.5s; }
+
+    .card h2 {
+      color: #2d3748;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .card span {
+      color: #718096;
+      font-size: 0.9rem;
+    }
+
+    .bg-shapes {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      animation: drift 20s infinite ease-in-out;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(30px, -30px) rotate(120deg); }
+      66% { transform: translate(-20px, 20px) rotate(240deg); }
+    }
+
+    .shape:nth-child(1) { width: 300px; height: 300px; top: 10%; left: 10%; animation-duration: 15s; }
+    .shape:nth-child(2) { width: 200px; height: 200px; bottom: 20%; right: 15%; animation-duration: 18s; }
+    .shape:nth-child(3) { width: 150px; height: 150px; top: 60%; left: 70%; animation-duration: 22s; }
+
+    @media (max-width: 768px) {
+      .cards { flex-direction: column; align-items: center; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <div class="container">
+    <h1>Vérification d'Identité</h1>
+    <p>Choisissez votre type de compte</p>
+    
+    <div class="cards">
+      <div class="card" onclick="YouverifyModule.start('particulier')">
+        <div class="icon">🧑</div>
+        <h2>Particulier</h2>
+        <span>Vérification KYC</span>
+      </div>
+
+      <div class="card" onclick="YouverifyModule.start('entreprise')">
+        <div class="icon">🏢</div>
+        <h2>Entreprise</h2>
+        <span>Vérification KYB</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
